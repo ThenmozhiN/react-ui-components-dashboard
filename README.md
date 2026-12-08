@@ -1,16 +1,79 @@
-# React + Vite
+# React UI Components Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React-based practice application developed to strengthen frontend development skills through reusable UI components, component-based architecture, and interactive functionality.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Header and Footer** – Reusable layout components.
+- **Side Navigation** – Navigation between different application sections.
+- **Todo Page** – A dedicated page for practicing task management UI.
+- **Multiselect Dropdown** – Interactive dropdown component.
+- **Counter** – Simple state management and UI updates.
+- **Routing** – Navigation between application pages.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Vite
+- React Router (if used in the project)
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+src/
+├── App.jsx
+├── AppLayout.jsx
+├── SideNav.jsx
+├── TodoPage.jsx
+├── counter.jsx
+├── footer.jsx
+├── header.jsx
+├── multiselect.jsx
+├── routes.jsx
+├── App.css
+├── index.css
+└── main.jsx
+```
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ThenmozhiN/react-ui-components-dashboard.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd react-ui-components-dashboard
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Purpose
+
+This project demonstrates practical experience with React components, application structure, routing, styling, and interactive UI development.
+
+## Author
+
+**Thenmozhi N**
+
+React Frontend Developer | 5+ Years of Experience
+
+[GitHub Profile](https://github.com/ThenmozhiN)
