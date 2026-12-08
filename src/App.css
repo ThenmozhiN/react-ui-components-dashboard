@@ -1,0 +1,359 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Prevents the main browser window from ever scrolling */
+}
+
+.container {
+  margin: 0;
+  display: flex;
+  height: 100vh; /* Changed from min-height to strict height */
+  width: 100vw;
+}
+#side-nav {
+  width: 150px;      
+  height: 100vh;    
+  background-color: #54548f;
+  flex-shrink: 0;  
+}
+
+#side-nav ul {
+  list-style: none;
+  padding: 20px 10px;
+  margin: 0;
+}
+
+#side-nav li {
+  padding: 0; /* Remove default padding so the link fills the whole box */
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Softer white line */
+}
+
+/* 2. Style the base NavLink text inside the list items */
+#side-nav li a {
+  display: block;
+  padding: 12px; /* Move padding here so the entire item area is clickable */
+  color: rgb(234, 230, 230);
+  text-decoration: none; /* Removes default browser underlines */
+  transition: background-color 0.2s ease;
+}
+
+/* 3. Handle standard hover states on the link */
+#side-nav li a:hover {
+  background-color: #393957;
+}
+
+/* 4. 🌟 Handle the active page styling when selected */
+#side-nav li a.active {
+  background-color: #2b2b42; /* Darker distinct background for active item */
+  color: #ffffff;            /* Pure white text highlight */
+  font-weight: 600;          /* Pop the active text slightly */
+}
+.main-wrapper {
+  flex: 1; /* Fills remaining width */
+  display: flex;
+  flex-direction: column; /* Stacks header, content, footer vertically */
+  height: 100vh;
+}
+.app-header {
+  height: 60px; 
+  background-color: #54548f;
+  color: white;
+  padding: 0 1.5rem;
+  
+  /* Layout alignment */
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Pushes content/actions to opposite sides */
+  flex-shrink: 0; 
+  
+  /* Styling details */
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.app-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+}
+
+/* --- Footer Styles --- */
+.app-footer {
+  height: 45px; 
+  background-color: #f8fafc; /* Slightly off-white background */
+  color: #64748b; /* Soft gray text color */
+  padding: 0 1.5rem;
+  
+  /* Layout alignment */
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centers the footer copyright text */
+  flex-shrink: 0; 
+  
+  /* Styling details */
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+}
+
+.app-footer p {
+  margin: 0;
+}
+.app-page {
+  flex: 1; /* Takes up all available height between header and footer */
+  overflow-y: auto; /* Only this section will scroll when content overflows */
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+/* Analytics */
+.analytics {
+  background: #f4f4f5;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.category-metric {
+  margin-right: 10px;
+  background: #e4e4e7;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Add Todo */
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.todo-form input {
+  flex-grow: 1;
+  padding: 8px;
+}
+
+.todo-form select {
+  padding: 8px;
+}
+
+.todo-form button {
+  padding: 8px 16px;
+  background: #0070f3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Filters */
+.filters {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 8px;
+}
+
+.filters button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: white;
+  color: black;
+  cursor: pointer;
+}
+
+.filters .active-filter {
+  background: black;
+  color: white;
+}
+
+/* Todo list */
+.todo-list {
+  list-style: none;
+  padding: 0;
+}
+
+.todo-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.completed-todo {
+  text-decoration: line-through;
+  color: #71717a;
+}
+
+.todo-category {
+  font-size: 0.75rem;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-actions button {
+  cursor: pointer;
+}
+
+.delete-button {
+  color: red;
+}
+
+.empty-message {
+  color: #71717a;
+}
+
+.counter-dec-btn{
+  padding: 10px 20px;
+   margin-right : 10px;
+   cursor: pointer;
+   border-radius: 4px;
+}
+.counter-inc-btn{
+  padding: 10px 20px;
+   margin-right : 10px;
+   cursor: pointer;
+   background: #54548f;
+    color: #fff;
+     border: 'none';
+     border-radius: 4px;
+}
+/* Dropdown wrapper */
+.multi-select {
+  position: relative;
+  width: 280px;
+  font-family: Arial, sans-serif;
+}
+
+/* Dropdown header */
+.multi-select__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Selected skill tags */
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Individual tag */
+.selected-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #e8efff;
+  color: #234a9b;
+  font-size: 12px;
+}
+
+/* Remove tag button */
+.tag-close {
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Options panel */
+.multi-select__options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 4px 10px #00000015;
+  z-index: 1000;
+}
+
+/* Search field */
+.multi-select__search {
+  width: 100%;
+  padding: 9px;
+  margin-bottom: 6px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline-color: #2563eb;
+}
+
+/* Each option */
+.multi-select__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 6px;
+  cursor: pointer;
+}
+
+.multi-select__option:hover {
+  background: #f2f5fa;
+}
+
+.multi-select__option input {
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Scrollable results */
+.multi-select__list {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.multi-select__empty {
+  padding: 8px 4px;
+  color: #777;
+  font-size: 13px;
+}
+
+/* Clear button */
+.multi-select__clear {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 4px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.multi-select__count {
+  margin-top: 12px;
+  font-size: 13px;
+}
