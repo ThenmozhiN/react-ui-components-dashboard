@@ -1,18 +1,22 @@
 import { useState } from 'react'
 import './App.css'
 
-function header() {
-     const [count, setCount] = useState(0)
+function Header({ onMenuClick }) {
+  return (
+    <header className="app-header">
+      <button
+        className="menu-button"
+        onClick={onMenuClick}
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
 
-   return (
-    <div className="app-header">
-    <h2>
-         Application Name
-        </h2> 
-    </div>
-);
-      
+      <h2>Application Name</h2>
+    </header>
+  );
 }
 
 
-export default header;
+export default Header;

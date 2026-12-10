@@ -1,169 +1,165 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from "react";
+import "./Css/TodoList.css";
 
-// src/TodoPage.jsx
-            function TodoPage() {
-  // Move your handlers here (e.g., handleAddTodo, handleListClick)
-     
-// Seed initial data to save time testing
-const INITIAL_TODOS = [
-  { id: 1, text: 'Review closure mechanics', category: 'JS', completed: true },
-  { id: 2, text: 'Implement custom debounce', category: 'React', completed: false },
-  { id: 3, text: 'Optimize DOM rendering tree', category: 'Architecture', completed: false },
+// Starting tasks come from DummyJSON (real API call).
+// Add / Edit / Delete are handled in React state and saved in localStorage,
+// because DummyJSON does not really store new data.
+const API_URL = "https://dummyjson.com/todos?limit=2";
+const STORAGE_KEY = "todos";
 
-];
+function TodoPage() {
+  const [todos, setTodos] = useState([]);
+  const [task, setTask] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [loaded, setLoaded] = useState(false);
 
-  const [todos, setTodos] = useState(INITIAL_TODOS);
-  const [filter, setFilter] = useState('All'); // 'All' | 'Active' | 'Completed'
-  const [inputText, setInputText] = useState('');
-  const [categoryText, setCategoryText] = useState('JS');
+  // Load saved tasks, or fetch the starting tasks the first time
+useEffect(() => {
+  const loadTodos = async () => {
+    try {
+      setLoading(true);
 
-  const totalCount = todos.length;
-  const completedCount = todos.filter(t => t.completed).length;
-  const completionPercentage = totalCount ? Math.round((completedCount / totalCount) * 100) : 0;
+      const saved = localStorage.getItem(STORAGE_KEY);
 
-  const categoryMetrics = todos.reduce((acc, current) => {
-    acc[current.category] = (acc[current.category] || 0) + 1;
-    return acc;
-  }, {});
+      if (saved) {
+        setTodos(JSON.parse(saved));
+      } else {
+        const response = await fetch(API_URL);
+        const data = await response.json();
+        setTodos(data.todos);
+      }
 
-  const filteredTodos = todos.filter(todo => {
-    if (filter === 'Active') return !todo.completed;
-    if (filter === 'Completed') return todo.completed;
-    return true; // 'All'
-  });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+      setLoaded(true);
+    }
+  };
 
-  const handleAddTodo = (e) => {
+  loadTodos();
+}, []);
+
+  // Save every change (only after the first load is finished)
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    } catch {
+      // ignore storage errors
+    }
+  }, [todos, loaded]);
+
+  // ADD / UPDATE
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!inputText.trim()) return;
 
-    const newTodo = {
-      id: crypto.randomUUID(), // Modern native alternative to uuid library
-      text: inputText.trim(),
-      category: categoryText,
-      completed: false
-    };
+    if (!task.trim()) return;
 
-    // Correct: Spreading into a new array to preserve immutability
-    setTodos(prevTodos => [...prevTodos, newTodo]);
-    setInputText('');
-  };
-
-  // --- 3. INTERVIEW FLASHPOINT: EVENT DELEGATION PATTERN ---
-  // Instead of passing separate inline functions to 1,000 list rows, 
-  // we catch actions dynamically via data attributes.
-  const handleListClick = (e) => {
-    const target = e.target;
-    const action = target.getAttribute('data-action');
-    const id = target.getAttribute('data-id');
-    
-    if (!action || !id) return;
-
-    if (action === 'toggle') {
-      setTodos(prev => prev.map(todo => 
-        todo.id.toString() === id ? { ...todo, completed: !todo.completed } : todo
-      ));
+    if (editingId !== null) {
+      setTodos(
+        todos.map((item) =>
+          item.id === editingId ? { ...item, todo: task } : item
+        )
+      );
+    } else {
+      setTodos([...todos, { id: Date.now(), todo: task, completed: false }]);
     }
 
-    if (action === 'delete') {
-      setTodos(prev => prev.filter(todo => todo.id.toString() !== id));
+    setTask("");
+    setEditingId(null);
+    setError("");
+  };
+
+  // EDIT - Load selected task into input
+  const handleEdit = (item) => {
+    setTask(item.todo);
+    setEditingId(item.id);
+  };
+
+  // DELETE
+  const handleDelete = (id) => {
+    setTodos(todos.filter((item) => item.id !== id));
+
+    if (editingId === id) {
+      setTask("");
+      setEditingId(null);
     }
   };
+
+  // RESET - clear saved tasks and load the sample list again
+  const handleReset = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    window.location.reload();
+  };
+
   return (
-    <div>
-        
-     <main className="app-page"> 
-            <div className="analytics">
-              <h3>📊 Task List</h3>
+    <div className="todo-container">
+    
+    <h2>My Todo List</h2>
 
-              <p>
-                Progress:
-                 <strong>{completedCount} / {totalCount} ({completionPercentage}%)</strong>
-              </p>
+   
+ 
 
-              <div>
-                <strong>Distribution: </strong>
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
 
-                {Object.entries(categoryMetrics).map(([cat, count]) => (
-                  <span key={cat} className="category-metric">
-                    {cat}: {count}
-                  </span>
-                ))}
-              </div>
+      <form className="todo-input" onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Enter your task"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+        />
+
+        <button type="submit">
+          {editingId !== null ? "Update" : "Add"}
+        </button>
+
+        {editingId !== null && (
+          <button
+            type="button"
+            onClick={() => {
+              setTask("");
+              setEditingId(null);
+            }}
+          >
+            Cancel
+          </button>
+        )}
+
+       
+      </form>
+
+      {!loading && loaded && todos.length === 0 && (
+        <p>No tasks yet. Add your first task above.</p>
+      )}
+
+      <ul className="todo-list">
+        {todos.map((item) => (
+          <li key={item.id}>
+            <span>{item.todo}</span>
+
+            <div className="todo-actions">
+              <button onClick={() => handleEdit(item)}>Edit</button>
+
+              <button onClick={() => handleDelete(item.id)}>Delete</button>
             </div>
-            <form onSubmit={handleAddTodo} className="todo-form">
-              <input
-                type="text"
-                placeholder="New task..."
-                value={inputText}
-                onChange={e => setInputText(e.target.value)}
-              />
-
-              <select
-                value={categoryText}
-                onChange={e => setCategoryText(e.target.value)}
-              >
-                <option value="JS">JS</option>
-                <option value="React">React</option>
-                <option value="Architecture">Architecture</option>
-              </select>
-
-              <button type="submit">Add</button>
-            </form>
-            {/* Filters */}
-            <div className="filters">
-              {['All', 'Active', 'Completed'].map(type => (
-                <button
-                  key={type}
-                  onClick={() => setFilter(type)}
-                  className={filter === type ? 'active-filter' : ''}
-                >
-                  {type}
-                </button>
-              ))}
-            </div>
-            {/* Todo List */}
-            <ul onClick={handleListClick} className="todo-list">
-              {filteredTodos.map(todo => (
-                <li
-                  key={todo.id}
-                  className={todo.completed ? 'completed-todo' : ''}
-                >
-                  <div>
-                    <span className="todo-category">
-                      {todo.category}
-                    </span>
-
-                    {todo.text}
-                  </div>
-
-                  <div className="todo-actions">
-                    <button
-                      data-action="toggle"
-                      data-id={todo.id}
-                    >
-                      {todo.completed ? 'Undo' : 'Done'}
-                    </button>
-
-                    <button
-                      data-action="delete"
-                      data-id={todo.id}
-                      className="delete-button"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </li>
-              ))}
-
-              {filteredTodos.length === 0 && (
-                <p className="empty-message">
-                  No items in this scope.
-                </p>
-              )}
-            </ul>           
-          </main>
-         
-    </div> 
+          </li>
+        ))}
+      </ul>
+       <div className="todo-footer">
+       <button type="button" onClick={handleReset}>
+        Reset
+      </button>
+      </div>
+    </div>
   );
 }
 
